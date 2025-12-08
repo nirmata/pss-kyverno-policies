@@ -19,7 +19,7 @@ metadata:
       must be unset or set to `RuntimeDefault` or `Localhost`.
 spec:
   background: true
-  validationFailureAction: Audit
+  validationFailureAction: Enforce
   rules:
     - name: check-seccomp
       match:

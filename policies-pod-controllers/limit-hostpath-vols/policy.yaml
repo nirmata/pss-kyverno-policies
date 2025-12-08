@@ -18,8 +18,8 @@ metadata:
       recommended to pair this policy with a second to ensure readOnly
       access is enforced preventing directory escape.      
 spec:
-  background: false
-  validationFailureAction: audit
+  background: true
+  validationFailureAction: Enforce
   rules:
   - name: limit-hostpath-to-slash-data
     match:

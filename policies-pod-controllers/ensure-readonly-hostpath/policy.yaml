@@ -18,8 +18,8 @@ metadata:
       mode. This policy checks all containers for any hostPath volumes and ensures they are
       explicitly mounted in readOnly mode.      
 spec:
-  background: false
-  validationFailureAction: audit
+  background: true
+  validationFailureAction: Enforce
   rules:
   - name: ensure-hostpaths-readonly
     match:

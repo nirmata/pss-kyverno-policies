@@ -16,8 +16,8 @@ metadata:
       these group IDs to be specified which were allowed. This policy ensures any Pod
       may only specify supplementalGroup or fsGroup IDs between 1-65535.      
 spec:
-  background: false
-  validationFailureAction: audit
+  background: true
+  validationFailureAction: Enforce
   rules:
   - name: supplementalgroup-ranges
     match:
