@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-fsgroup-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test
+  template:
+    metadata:
+      labels:
+        app: test
+    spec:
+      securityContext:
+        fsGroup: 0
+        supplementalGroups: [0, 65536]
+      containers:
+      - name: test-container
+        image: nginx:latest
+

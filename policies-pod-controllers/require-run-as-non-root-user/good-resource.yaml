@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: good-run-as-non-root-user-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test
+  template:
+    metadata:
+      labels:
+        app: test
+    spec:
+      securityContext:
+        runAsUser: 1000
+      containers:
+      - name: test-container
+        image: nginx:latest
+        securityContext:
+          runAsUser: 1000
+

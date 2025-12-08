@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: good-readonly-hostpath-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test
+  template:
+    metadata:
+      labels:
+        app: test
+    spec:
+      containers:
+      - name: test-container
+        image: nginx:latest
+        volumeMounts:
+        - name: host-volume
+          mountPath: /host
+          readOnly: true
+      volumes:
+      - name: host-volume
+        hostPath:
+          path: /var/log
+
